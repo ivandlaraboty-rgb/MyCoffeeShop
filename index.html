@@ -890,7 +890,7 @@ html.mo-rm *,html.mo-rm *::before,html.mo-rm *::after{transition-property:opacit
 .gd-card h2{font-size:21px;line-height:1.2;margin:10px 0 8px}
 .gd-card p{margin:0 0 10px;line-height:1.45}
 .gd-card p:last-child{margin-bottom:0}
-.gd-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent,#fff)}
+.gd-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--panel);border:var(--bw,2px) solid var(--line);color:var(--accent)}
 .gd-ico svg{width:26px;height:26px}
 .gd-ul,.gd-ol{margin:0 0 6px;padding-left:20px;line-height:1.45}
 .gd-ul li,.gd-ol li{margin:0 0 7px}
@@ -939,6 +939,26 @@ a.btn{text-decoration:none;display:flex;align-items:center;justify-content:cente
 .gd-chip{padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.25;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
 .gd-chip.on{background:var(--accent);color:var(--on-accent,#fff);border-color:transparent}
 .gd-pos .gd-note{margin-top:10px}
+.gd-looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.gd-look{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0;padding:4px;border-radius:calc(var(--r-lg,18px) + 4px);border:2px solid transparent}
+.gd-look.on{border-color:var(--accent)}
+.gd-look:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gd-lk{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:var(--r,14px);background:var(--b);color:var(--t);font-family:var(--f,inherit);box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.12);overflow:hidden;text-align:left}
+.gd-lkh{display:flex;align-items:center;gap:6px;min-width:0}
+.gd-lkh i{flex:none;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:var(--a);color:var(--b)}
+.gd-lkh i svg{width:13px;height:13px}
+.gd-lkh b{font-size:12.5px;font-weight:800;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-lkc{display:flex;flex-direction:column;gap:2px;padding:7px;border-radius:calc(var(--r,14px) * .7);background:var(--p);min-width:0}
+.gd-lkc small{font-size:9.5px;opacity:.72;line-height:1.1}
+.gd-lkc b{font-size:13px;font-weight:800;line-height:1.15;white-space:nowrap}
+.gd-lkc em{font-style:normal;align-self:flex-start;margin-top:4px;padding:3px 8px;border-radius:var(--rb,99px);background:var(--a);color:var(--b);font-size:9.5px;font-weight:800;white-space:nowrap}
+.gd-lks{flex-direction:row;align-items:baseline;gap:5px;flex-wrap:wrap}
+.gd-lkcap{display:flex;flex-direction:column;padding:0 2px;min-width:0}
+.gd-lkcap b{font-size:13px;line-height:1.2}
+.gd-lkcap small{font-size:11.5px;color:var(--muted);line-height:1.25}
+html .top .ttl b{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.12;overflow-wrap:break-word}
+html .top .ttl.gd-long b{font-size:15px!important}
+@media (max-width:380px){.top .me-chip .n{display:none}.top .me-chip{padding-right:6px}}
 </style>
 </head>
 <body>
@@ -3484,7 +3504,7 @@ var MAX_BOT = '';
 var WEB_URL = '';
 var YA_CLIENT_ID = '';   // ClientID приложения на oauth.yandex.ru для датчиков ХАССП (необязательно — можно вписать в приложении)
 // Когда собран этот файл — видно внизу профиля. Помогает понять, открылась ли новая версия.
-var BUILD = '29.11.2026 15:00';
+var BUILD = '29.11.2026 15:20';
 // ===============================================
 
 var C = PICH_CORE;
@@ -4195,7 +4215,7 @@ function renderTop() {
   var chip = '<button class="me-chip" data-a="profile" aria-label="Профиль и тема">' + ava(me, 'sm') + '<span class="n">' + esc(me.name) + '</span>' + '</button>';
   var gq = MODE === 'demo' ? '<button class="gear-btn gd-q" data-a="guideOpen" data-v="0" aria-label="Как пользоваться">?</button>' : '';
   var gear = isAdmin() ? '<button class="gear-btn' + (S.tab === 'settings' ? ' on' : '') + '" data-a="settings" aria-label="Настройки">' + I('gear') + '</button>' : '';
-  return '<div class="top">' + (MODE === 'demo' ? '<span class="gd-logo">' + logo() + '<span class="demo-tag">демо</span></span>' : logo()) + '<div class="ttl"><b>' + esc(S.db.settings.cafeName || 'Моя кофейня') + '</b><small>' + (isAdmin() ? 'админ' : 'бариста') + '</small></div>' + gq + gear + chip + '</div>';
+  return '<div class="top">' + (MODE === 'demo' ? '<span class="gd-logo">' + logo() + '<span class="demo-tag">демо</span></span>' : logo()) + '<div class="ttl' + (String(S.db.settings.cafeName || 'Моя кофейня').length > 10 ? ' gd-long' : '') + '"><b>' + esc(S.db.settings.cafeName || 'Моя кофейня') + '</b><small>' + (isAdmin() ? 'админ' : 'бариста') + '</small></div>' + gq + gear + chip + '</div>';
 }
 function statCells() {
   var me = S.me, cm = curMonth(), today = todayISO(), cells;
@@ -7112,6 +7132,8 @@ var GUIDE_STEPS = [
     '<p>Вы — админ: видите всё и решаете, что можно команде. Бариста видит <b>свои смены, свою зарплату и ТТК</b>.</p>' +
     '<p>Вход по коду-приглашению, уволенный сотрудник теряет доступ одной кнопкой.</p>',
     show: [['приложение глазами бариста', 'barista']] },
+  { em: 'heart', t: 'Дизайн под вашу кофейню', body: function () { return guideLooksHtml(); },
+    show: [['как это выглядит в приложении', 'design']] },
   { em: 'spark', t: 'Как подключить и сколько стоит', apply: true }
 ];
 var GUIDE_SHOW = {
@@ -7124,9 +7146,46 @@ var GUIDE_SHOW = {
   cost: { run: function () { H.tab({ v: 'money' }); setTimeout(function () { H.costMenuOpen(); }, 380); }, tip: 'Конструктор себестоимости: найдите напиток, поменяйте количество в составе — себестоимость пересчитается сразу.' },
   cards: { tab: 'cards', sel: '[data-a="cardNew"]', tip: 'Здесь оформляют абонемент, а ниже — все гости: найти по имени или телефону и отметить напиток.' },
   menu: { tab: 'menu', sel: '#main .seg, #main .search', tip: 'ТТК с поиском и объёмами. Рядом — обучение и тест по меню для команды.' },
+  design: { tab: 'today', sel: '.top', tip: 'Так выбранная тема выглядит на всех экранах. Сменить её можно в профиле — нажмите на имя справа вверху. У каждого сотрудника своя.' },
   barista: { run: function () { H.demoWho(); }, tip: 'Выберите бариста — и увидите приложение его глазами. Вернуться к админу можно здесь же.' }
 };
 var GUIDE = { last: 0 };
+// Примеры оформления: вымышленные кофейни в разных темах
+var GUIDE_LOOKS = [
+  { th: 'latte', name: 'Зерно', who: 'уютная у дома' },
+  { th: 'espresso', name: 'Полночь', who: 'кофе до ночи' },
+  { th: 'apron', name: 'Зелёный угол', who: 'эко и выпечка' },
+  { th: 'mono', name: 'Чёрный', who: 'спешелти-бар' },
+  { th: 'banana', name: 'Подсолнух', who: 'яркая семейная' },
+  { th: 'ios', name: 'Кофе с собой', who: 'точка у метро' }
+];
+function guideLookCard(l) {
+  var th = themeOf(l.th), cur = curTheme();
+  var st = '--b:' + th.bg + ';--p:' + th.panel + ';--a:' + th.accent + ';--t:' + th.text + (th.font ? ';--f:' + th.font : '') + (th.r ? ';--r:' + th.r : '') + (th.rb ? ';--rb:' + th.rb : '');
+  return '<button class="gd-look' + (cur === th.id ? ' on' : '') + '" data-a="guideTheme" data-v="' + th.id + '" aria-label="Тема ' + esc(th.name) + '">' +
+    '<span class="gd-lk" style="' + esc(st) + '"><span class="gd-lkh"><i>' + I('cup') + '</i><b>' + esc(l.name) + '</b></span>' +
+    '<span class="gd-lkc"><small>Моя смена</small><b>08:00–14:00</b><em>Вписать часы</em></span>' +
+    '<span class="gd-lkc gd-lks"><b>42 300 ₽</b><small>выручка сегодня</small></span></span>' +
+    '<span class="gd-lkcap"><b>«' + esc(l.name) + '»</b><small>' + esc(l.who) + ' · ' + esc(th.name) + '</small></span></button>';
+}
+function guideLooksHtml() {
+  var nm = S.db.settings.cafeName || '';
+  return '<p>Приложение выглядит как ваша кофейня: <b>ваше название в шапке и ' + THEMES.length + ' тем оформления</b> — от уютной «Капучино» до строгой «Синей сетки». Тему каждый сотрудник выбирает себе на своём телефоне.</p>' +
+    '<div class="gd-looks">' + GUIDE_LOOKS.map(guideLookCard).join('') + '</div>' +
+    '<div class="hint mt">Нажмите на пример — тема сразу поменяется во всём демо. Названия кофеен придуманы для примера.</div>' +
+    '<label class="field mt"><span>Примерьте название своей кофейни</span><div class="row" style="gap:8px"><input class="in grow" name="gdCafe" maxlength="30" autocomplete="off" placeholder="Например: Ромашка" value="' + esc(nm === 'Моя кофейня' ? '' : nm) + '"><button class="btn" data-a="guideCafe">Примерить</button></div></label>';
+}
+H.guideTheme = function (d) {
+  H.setTheme(d);   // тема может включаться через View Transition чуть позже — отметку ставим сразу
+  document.querySelectorAll('#sheet .gd-look').forEach(function (b) { b.classList.toggle('on', b.dataset.v === d.v); });
+  toast('Тема «' + themeOf(d.v).name + '» — так выглядит всё приложение', 'ok');
+};
+H.guideCafe = function () {
+  var n = String(v('gdCafe') || '').trim();
+  if (!n) { toast('Впишите название кофейни'); return; }
+  if (!isAdmin()) { toast('Название меняет админ — вернитесь к админу в профиле'); return; }
+  if (act('settings.save', { settings: { cafeName: n } })) { if (S.sheet && S.sheet.type === 'guide') renderSheet(); toast('Готово — посмотрите на шапку приложения', 'ok'); }
+};
 // Цены — меняются здесь
 var GUIDE_PRICE = {
   sub: 2490, subMore: 1490, turnkey: 19900,
@@ -7182,7 +7241,7 @@ SHEETS.guide = function (a) {
   var n = GUIDE_STEPS.length, i = Math.max(0, Math.min(n - 1, a.i || 0)), st = GUIDE_STEPS[i];
   var h = shHead(i === 0 ? 'Добро пожаловать' : 'Гайд · ' + i + ' из ' + (n - 1), '«Моя кофейня» — демо');
   h += '<div class="gd-dots" role="tablist">' + GUIDE_STEPS.map(function (s, k) { return '<button class="' + (k === i ? 'on' : k < i ? 'was' : '') + '" data-a="guideGo" data-v="' + k + '" aria-label="Шаг ' + (k + 1) + '"></button>'; }).join('') + '</div>';
-  h += '<div class="gd-card"><div class="gd-ico">' + I(st.em) + '</div><h2>' + st.t + '</h2>' + (st.apply ? guideApplyHtml() : st.body) + '</div>';
+  h += '<div class="gd-card"><div class="gd-ico">' + I(st.em) + '</div><h2>' + st.t + '</h2>' + (st.apply ? guideApplyHtml() : typeof st.body === 'function' ? st.body() : st.body) + '</div>';
   if (st.show) h += '<div class="gd-show">' + st.show.map(function (s) { return '<button class="btn wide" data-a="guideShow" data-v="' + s[1] + '">Показать ' + s[0] + '</button>'; }).join('') + '</div>';
   if (i === 0) h += '<button class="btn main wide big mt" data-a="guideGo" data-v="1">Как пользоваться — 2 минуты</button><div class="row mt" style="gap:8px"><button class="btn grow" data-a="guideLater">Посмотрю сам</button><button class="btn grow" data-a="guideGo" data-v="' + (n - 1) + '">Цены и подключение</button></div>';
   else h += '<div class="row mt gd-nav" style="gap:8px"><button class="btn grow" data-a="guideGo" data-v="' + (i - 1) + '">Назад</button>' + (i < n - 1 ? '<button class="btn main grow" data-a="guideGo" data-v="' + (i + 1) + '">Дальше</button>' : '<button class="btn grow" data-a="guideLater">Смотреть демо</button>') + '</div>';
@@ -7233,7 +7292,7 @@ document.addEventListener('click', function (e) {
 }, true);
 // Первый запуск: гайд сам; подсказку о жестах (на телефоне) — когда гайд закрыт
 function guideFirstRun() {
-  try { Object.assign(STAT_LABELS, { guideOpen: 'Гайд: открыть', guideGo: 'Гайд: шаг', guideShow: 'Гайд: показать', guideBack: 'Гайд: вернуться', guideTipX: 'Гайд: понятно', guideLater: 'Гайд: посмотрю сам', guideCopy: 'Гайд: копировать заявку', guideApplyOpen: 'Гайд: цены и подключение', guideBannerX: 'Гайд: скрыть баннер', guideApply: 'Гайд: заявка в Telegram' }); } catch (e) {}
+  try { Object.assign(STAT_LABELS, { guideOpen: 'Гайд: открыть', guideGo: 'Гайд: шаг', guideShow: 'Гайд: показать', guideBack: 'Гайд: вернуться', guideTipX: 'Гайд: понятно', guideLater: 'Гайд: посмотрю сам', guideCopy: 'Гайд: копировать заявку', guideApplyOpen: 'Гайд: цены и подключение', guideBannerX: 'Гайд: скрыть баннер', guideTheme: 'Гайд: примерить тему', guideCafe: 'Гайд: примерить название', guideApply: 'Гайд: заявка в Telegram' }); } catch (e) {}
   var seen = false; try { seen = !!localStorage.getItem('pich_demo_guide'); localStorage.setItem('pich_demo_guide', '1'); } catch (e) {}
   if (!seen) setTimeout(function () { if (!S.sheet) H.guideOpen({ v: 0 }); }, 500);
   var seenG = false; try { seenG = !!localStorage.getItem('pich_demo_hint_g'); } catch (e) {}
